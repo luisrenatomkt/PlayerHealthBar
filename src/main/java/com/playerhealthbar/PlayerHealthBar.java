@@ -5,7 +5,7 @@ import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-@Mod(modid = PlayerHealthBar.MODID, name = "Player Health Bar", version = "1.0.0",
+@Mod(modid = PlayerHealthBar.MODID, name = "Player Health Bar", version = "1.0.1",
         clientSideOnly = true, acceptedMinecraftVersions = "[1.8.9]", acceptableRemoteVersions = "*",
         guiFactory = "com.playerhealthbar.client.ConfigGuiFactory")
 public class PlayerHealthBar {

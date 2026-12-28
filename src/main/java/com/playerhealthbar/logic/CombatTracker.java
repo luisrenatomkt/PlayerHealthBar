@@ -5,7 +5,7 @@ package com.playerhealthbar.logic;
  * ataque local + dano visto no alvo, ou golpe do alvo mirado em voce + dano em voce.
  */
 public final class CombatTracker {
-    private static final long ATTACK_WINDOW = 1000L;
+    private static final long ATTACK_WINDOW = 1500L;
     private static final long SWING_WINDOW = 300L;
     private static final long NEVER = Long.MIN_VALUE / 4;
 

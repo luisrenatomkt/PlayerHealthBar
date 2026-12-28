@@ -4,6 +4,7 @@ import com.playerhealthbar.PlayerHealthBar;
 import com.playerhealthbar.logic.HealthRules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.ChatComponentText;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
@@ -14,6 +15,8 @@ public class RenderHandler {
     private final HealthTracker tracker = new HealthTracker();
     private final HealthBarRenderer renderer = new HealthBarRenderer();
     private long lastFrame;
+    private EntityPlayer debugTarget;
+    private long debugAt;
 
     @SubscribeEvent
     public void onTick(TickEvent.ClientTickEvent event) {
@@ -23,6 +26,10 @@ public class RenderHandler {
         } else {
             tracker.clear();
         }
+        if (debugTarget != null && Minecraft.getSystemTime() >= debugAt) {
+            report(Minecraft.getMinecraft(), debugTarget);
+            debugTarget = null;
+        }
     }
 
     @SubscribeEvent
@@ -30,7 +37,23 @@ public class RenderHandler {
         Minecraft mc = Minecraft.getMinecraft();
         if (HealthBarConfig.enabled && event.entityPlayer == mc.thePlayer && event.target instanceof EntityPlayer) {
             tracker.data((EntityPlayer) event.target).combat.localAttack(Minecraft.getSystemTime());
+            if (HealthBarConfig.debug && debugTarget == null) {
+                debugTarget = (EntityPlayer) event.target;
+                debugAt = Minecraft.getSystemTime() + 800L;
+            }
         }
+    }
+
+    private void report(Minecraft mc, EntityPlayer target) {
+        if (mc.thePlayer == null || mc.theWorld == null) return;
+        PlayerData data = tracker.data(target);
+        boolean combat = data.combat.isActive(Minecraft.getSystemTime(),
+                (long) (HealthBarConfig.combatSeconds * 1000.0F));
+        mc.thePlayer.addChatMessage(new ChatComponentText("[PHB] " + target.getName()
+                + " hp=" + target.getHealth() + "/" + target.getMaxHealth()
+                + " valido=" + data.valid + " combate=" + combat
+                + " aliado=" + mc.thePlayer.isOnSameTeam(target)
+                + " invisivel=" + target.isInvisible()));
     }
 
     @SubscribeEvent

@@ -7,7 +7,7 @@ public final class HealthBarConfig {
     public static final String CATEGORY = Configuration.CATEGORY_GENERAL;
     private static Configuration config;
 
-    public static boolean enabled, showHeart, showNumbers, animations, hideAllies, hideInvisible;
+    public static boolean enabled, showHeart, showNumbers, animations, hideAllies, hideInvisible, debug;
     public static float scale, heightOffset, maxDistance, combatSeconds, opacity;
     public static int width, height;
 
@@ -28,8 +28,9 @@ public final class HealthBarConfig {
         showHeart = bool("showHeart", true, "Mostra o coracao");
         showNumbers = bool("showNumbers", true, "Mostra o HP numerico");
         animations = bool("animations", true, "Animacoes de HP e fade");
-        hideAllies = bool("hideAllies", true, "Oculta aliados (mesmo time do scoreboard)");
+        hideAllies = bool("hideTeammates", false, "Oculta aliados (mesmo time do scoreboard)");
         hideInvisible = bool("hideInvisible", true, "Oculta jogadores invisiveis");
+        debug = bool("debug", false, "Mostra no chat o motivo de a barra aparecer ou nao");
         scale = number("scale", 1.0F, 0.5F, 3.0F, "Escala da barra");
         width = integer("width", 40, 20, 100, "Largura em pixels");
         height = integer("height", 7, 4, 16, "Altura em pixels");

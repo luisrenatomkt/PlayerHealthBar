@@ -16,7 +16,7 @@ costuma falhar hoje. O JAR gerado e um mod Forge 1.8.9 normal.
 Mods > Player Health Bar > Config, ou `config/playerhealthbar.cfg`.
 
 ## Quando a barra aparece
-- Voce atacou o jogador E o cliente viu o dano nele em ate 1 s.
+- Voce atacou o jogador E o cliente viu o dano nele em ate 1,5 s.
 - Voce levou dano E aquele jogador deu um golpe mirando em voce, a ate 6 blocos, com ate 300 ms de diferenca.
 
 ## Limitacoes
@@ -27,6 +27,7 @@ Mods > Player Health Bar > Config, ou `config/playerhealthbar.cfg`.
 - A vida exibida e a que o servidor envia. Alguns servidores enviam valores falsos ou fixos; o mod nao
   tem como detectar isso. Valores impossiveis (negativos, NaN, acima do maximo) ocultam a barra.
 - Coracoes de absorcao nao sao somados.
-- Aliados = mesmo time do scoreboard.
+- Aliados = mesmo time do scoreboard (ocultar e opcional, desligado por padrao).
+- Para diagnosticar, ative `debug` no config: ao atacar, o chat mostra os dados do alvo.
 - OptiFine: sem integracao especial; teste com shaders, pois podem alterar as cores.
 - Confira as regras do servidor: alguns proibem mods de HP.
