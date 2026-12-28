@@ -10,9 +10,14 @@ final class PlayerData {
     final HealthAnimation animation = new HealthAnimation();
 
     boolean valid;
+    boolean unknown;
+    int hitsAtFull;
+    String source = "entidade";
     float health = -1.0F;
     float maxHealth = -1.0F;
     String text = "";
+    float textHealth = -1.0F;
+    float textMax = -1.0F;
 
     int previousHurtTime;
     int previousSwingProgress;

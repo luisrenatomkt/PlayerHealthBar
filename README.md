@@ -20,6 +20,8 @@ Mods > Player Health Bar > Config, ou `config/playerhealthbar.cfg`.
 - Voce levou dano E aquele jogador deu um golpe mirando em voce, a ate 6 blocos, com ate 300 ms de diferenca.
 
 ## Limitacoes
+- Se a entidade ficar no maximo, o mod usa a vida do placar (abaixo do nome ou Tab), quando o servidor a publica.
+  Sem isso, apos 3 golpes sem mudanca, mostra "HP ?".
 - O cliente nao recebe quem causou seu dano. O caso acima e uma correlacao: se outro dano (queda, fogo)
   coincidir com um golpe mirado em voce, a barra pode ativar.
 - Arco, snowball, vara de pesca e pocoes nao ativam o combate (alvo/autor nao sao confirmados).

@@ -51,6 +51,7 @@ public class RenderHandler {
                 (long) (HealthBarConfig.combatSeconds * 1000.0F));
         mc.thePlayer.addChatMessage(new ChatComponentText("[PHB] " + target.getName()
                 + " hp=" + target.getHealth() + "/" + target.getMaxHealth()
+                + " placar=" + HealthTracker.scoreboardHealth(target) + " usando=" + data.source
                 + " valido=" + data.valid + " combate=" + combat
                 + " aliado=" + mc.thePlayer.isOnSameTeam(target)
                 + " invisivel=" + target.isInvisible()));

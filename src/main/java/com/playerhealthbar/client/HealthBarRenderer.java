@@ -50,7 +50,7 @@ final class HealthBarRenderer {
         GlStateManager.alphaFunc(GL11.GL_GREATER, 0.0F);
 
         float fill = (width - 2) * data.animation.shown();
-        if (data.health > 0.0F && fill > 0.0F) {
+        if (!data.unknown && data.health > 0.0F && fill > 0.0F) {
             // cor baseada no HP real: nao oscila durante a animacao
             int color = HealthRules.color(HealthRules.ratio(data.health, data.maxHealth));
             quad(mc, HealthBarTexture.FILL, barLeft + 1, 1, fill, height - 2, 0, 0, 1, 1, color, alpha);
