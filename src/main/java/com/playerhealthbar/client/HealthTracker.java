@@ -85,7 +85,7 @@ final class HealthTracker {
         data.source = "entidade";
         float shared = scoreboardHealth(player);
         // O placar de vida e usado quando a entidade fica parada no maximo
-        if (shared >= 0.0F && health >= max && max > 0.0F && shared <= max + 20.0F) {
+        if (shared > 0.0F && health >= max && max > 0.0F && shared <= max + 20.0F) {
             health = Math.min(shared, max); // pode incluir absorcao
             data.source = "placar";
         }
